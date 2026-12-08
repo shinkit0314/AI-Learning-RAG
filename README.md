@@ -41,9 +41,12 @@ page/block/bbox Citation，自动检查与真实模型人工验收均已通过�
 Qwen/PostgreSQL 基线 `v1.0.0` 及自动质量门禁已经通过人工验收，并经 PR #11 合入 `develop`。
 5.2 已完成基线复跑、Embedding 指令对照与切分对照，通过人工验收并经 PR #24 合入 `develop`。
 实验报告和取舍见[阶段 5.2 设计文档](docs/design/05-02-retrieval-quality-experiments.md)。
-5.3 元数据过滤与混合检索已通过自动检查和人工验收，待合入 `develop`。Fig. 2 的显式文档过滤通过，
+5.3 元数据过滤与混合检索已通过自动检查和人工验收，经 PR #31 合入 `develop`。Fig. 2 的显式文档过滤通过，
 首轮混合候选未达到逐题质量门槛。精确向量检索继续作为默认和 5.4 的质量对照。对照与验收见
-[阶段 5.3 设计文档](docs/design/05-03-hybrid-retrieval.md)。详细阶段顺序见
+[阶段 5.3 设计文档](docs/design/05-03-hybrid-retrieval.md)。5.4 检索重排完成真实 PDF 对照，
+已通过人工验收，待合入 `develop`。日常查询继续默认使用
+精确向量 Top-5。正式 PDF 问答计划提供默认关闭的 Qwen 重排开关，供日常使用和答案评测。详见
+[阶段 5.4 设计文档](docs/design/05-04-retrieval-reranking.md)。详细阶段顺序见
 [整体开发路线图](docs/DEVELOPMENT_ROADMAP.md)，
 阶段 4.1 的已确认数据模型、事务边界和验收标准见
 [阶段 4.1 设计文档](docs/design/04-01-pdf-chunk-indexing.md)，阶段 5.1 的评测边界和验收标准见
