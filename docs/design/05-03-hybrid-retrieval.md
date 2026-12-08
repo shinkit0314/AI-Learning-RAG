@@ -168,4 +168,4 @@ v1.0.0 的题目和相关片段绑定同一份 87 片段快照。全库比较使
 
 Ruff 格式与静态检查通过。使用三份本地 PDF 的默认 pytest 有 312 项通过，显式门控的 PostgreSQL 集成模块另有 2 项通过。真实 Qwen/PostgreSQL 对照和基线核对完成。
 
-2026-11-24 用户确认接收以上结论，5.3 人工验收通过。用户另行授权提交、推送和创建以 `develop` 为目标的 PR。合并后补齐 PR 及合并提交记录。[Issue #30](https://github.com/shinkit0314/AI-Learning-RAG/issues/30)
+2026-11-24 用户确认接收以上结论，5.3 人工验收通过。提交 `2b0d7ef` 通过 GitHub CI。用户授权合并后，PR #31 合入 `develop`，已核对远端合并提交为 `f169642a30ccf0ef6cdf253d6b3866d70ad855f0`。[PR #31](https://github.com/shinkit0314/AI-Learning-RAG/pull/31) · [Issue #30](https://github.com/shinkit0314/AI-Learning-RAG/issues/30)

@@ -77,8 +77,9 @@ def active_index(manifest: VectorIndexManifest) -> InMemoryVectorIndex:
 
 
 @pytest.mark.parametrize("document_id", [None, "pdf-selected"])
+@pytest.mark.parametrize("top_k", [None, 3])
 def test_retriever_builds_document_search_query_from_natural_language(
-    document_id: str | None,
+    document_id: str | None, top_k: int | None
 ) -> None:
     manifest = make_manifest()
     embedder = FakeEmbedder()
@@ -89,13 +90,14 @@ def test_retriever_builds_document_search_query_from_natural_language(
         embedder=embedder,
     )
 
-    results = retriever.search("什么是可维护性？", top_k=3, document_id=document_id)
+    options = {} if top_k is None else {"top_k": top_k}
+    results = retriever.search("什么是可维护性？", document_id=document_id, **options)
 
     assert results == []
     search_query = index.search.call_args.args[0]
     assert isinstance(search_query, VectorSearchQuery)
     assert search_query.document_id == document_id
-    assert search_query.top_k == 3
+    assert search_query.top_k == (5 if top_k is None else top_k)
     assert embedder.counted == ["什么是可维护性？"]
     assert embedder.embedded == ["什么是可维护性？"]
 
